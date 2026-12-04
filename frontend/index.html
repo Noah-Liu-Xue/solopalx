@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icons/app-logo-64.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+    <title>SoloPalX</title>
+    <script>
+      /* 主题预置：在首屏样式生效前，把 theme_mode(跟随系统/浅色/深色) 解析为 <html data-theme>，
+         避免「先按系统渲染、再被 JS 纠正」的闪色。规则与 src/composables/useTheme.ts 保持一致。 */
+      (function () {
+        try {
+          var m = localStorage.getItem('theme_mode') || 'system'
+          /* 系统深色：优先用原生通过 ?sd=1|0 传入的值（Android WebView 的 prefers-color-scheme
+             在部分机型下不跟随系统）；无该参数时回退内核媒体查询。 */
+          var sd = null
+          try { sd = new URLSearchParams(location.search).get('sd') } catch (e) { /* ignore */ }
+          var sysDark = sd === '1' ? true
+            : (sd === '0' ? false
+              : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches))
+          var dark = m === 'dark' || (m === 'system' && sysDark)
+          var t = dark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = t
+          document.documentElement.style.colorScheme = t
+          var mt = document.createElement('meta')
+          mt.name = 'theme-color'
+          mt.content = dark ? '#17171b' : '#f0f0f0'
+          document.head.appendChild(mt)
+        } catch (e) { /* ignore */ }
+      })()
+    </script>
+    <script>
+      /* 安全区自愈（仅 App 内、且仅旧版 edge-to-edge 壳需要）。
+         新版壳（v19+）是「系统管理边距」（fitsSystemWindows），状态栏/导航栏由系统留边，
+         --safe-top/--safe-bottom 本就该是 0。旧版自愈脚本「0 值兜底填 32/16px」在新版会把
+         header/底部 Tab 往下推，且每 2 秒重填一次、与原生注入来回拉扯 →
+         表现为「元素上下乱跳、背景乱动、header 忽高忽低」。因此这里**不再对 0 值兜底**，
+         只保留旧版「物理像素（未除密度、值过大）」的换算修正。
+         老用户（versionCode < 19）应升级新版，本脚本不再为其兜底。 */
+      (function () {
+        if (!window.AndroidUI) return
+        function readVar(name) {
+          var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name))
+          return isNaN(v) ? 0 : v
+        }
+        function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi) }
+        /* 读数会触发样式重算，所以**不能**常驻定时器：正常情况下只在前 1.2 秒内查 2 次，
+           没发现异常就彻底停掉（原实现是 setInterval 每 2 秒查一次、永不停）。
+           只有「确实修正过」才继续复查，最多 MAX_CHECKS 次。 */
+        var MAX_CHECKS = 6
+        var checks = 0
+        function fix() {
+          checks++
+          var root = document.documentElement.style
+          var dpr = window.devicePixelRatio || 3
+          var fixed = false
+          // 仅当值异常大（物理像素）才按 DPR 换算回 CSS 像素；0 值一律不动
+          var t = readVar('--safe-top')
+          if (t > 49) { root.setProperty('--safe-top', clamp(Math.round(t / dpr), 20, 56) + 'px'); fixed = true }
+          var b = readVar('--safe-bottom')
+          if (b > 32) { root.setProperty('--safe-bottom', clamp(Math.round(b / dpr), 8, 48) + 'px'); fixed = true }
+          if (fixed && checks < MAX_CHECKS) setTimeout(fix, 2000)
+        }
+        setTimeout(fix, 300)
+        setTimeout(fix, 1200)
+        var rsT = null
+        window.addEventListener('resize', function () {
+          clearTimeout(rsT)
+          rsT = setTimeout(fix, 200)
+        })
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 首屏启动占位：静态品牌标识（微信式，纯色底 + 轻微呼吸，不做旋转动画减少首屏开销），Vue 挂载后替换 -->
+      <div class="app-splash">
+        <img class="splash-logo" src="/icons/app-logo.png" alt="SoloPalX" />
+      </div>
+    </div>
+    <style>
+      .app-splash {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0f0f0;
+      }
+      :root[data-theme="dark"] .app-splash { background: #17171b; }
+      .splash-logo {
+        width: 60px;
+        height: 60px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #ff9a9e, #e9556a);
+        box-shadow: 0 10px 28px rgba(233, 85, 106, 0.35);
+        animation: splash-breathe 1.6s ease-in-out infinite;
+      }
+      @keyframes splash-breathe {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.07); opacity: 1; }
+      }
+    </style>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

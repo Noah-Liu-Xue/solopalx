@@ -1,0 +1,13 @@
+[Unit]
+Description=AI Girlfriend FastAPI backend
+After=network.target mysql.service
+
+[Service]
+WorkingDirectory=/opt/solopalx/backend
+ExecStart=/opt/solopalx/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

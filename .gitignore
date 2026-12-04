@@ -1,0 +1,43 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+dist_prev*/
+.vite/
+*.timestamp-*.mjs
+
+# ---- Android ----
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# ---- 配置与密钥（务必不要提交） ----
+.env
+.env.local
+*.env.local
+**/service-account*.json
+
+# ---- 运行产物 ----
+*.log
+data/store.json
+data/chroma_db/
+rag-lore/data/store.json
+rag-lore/data/chroma_db/
+deploy_result*.json
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

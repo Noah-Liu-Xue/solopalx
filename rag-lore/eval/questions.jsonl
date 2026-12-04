@@ -1,0 +1,25 @@
+// 设定型评测集：答案只存在于某个小节里，人设卡（基础卡）上没有。
+// 命中判定 = top-k 中出现 section==gold_section 且包含 gold_keyword 的片段。
+// 加问题时保持「一问一答只靠某个片段」，否则测出来的不是检索能力。
+{"character_id": "shen", "question": "她左手腕上那道疤是怎么来的？", "gold_section": "背景", "gold_keyword": "疤"}
+{"character_id": "shen", "question": "她养的猫叫什么名字？", "gold_section": "背景", "gold_keyword": "年糕"}
+{"character_id": "shen", "question": "她外婆是哪一年去世的？", "gold_section": "背景", "gold_keyword": "2019"}
+{"character_id": "shen", "question": "她大学读的是什么专业？", "gold_section": "背景", "gold_keyword": "文物修复"}
+{"character_id": "shen", "question": "她是哪里人，在哪儿工作？", "gold_section": "背景", "gold_keyword": "南京"}
+{"character_id": "shen", "question": "她生气的时候是什么表现？", "gold_section": "性格", "gold_keyword": "擦工具"}
+{"character_id": "shen", "question": "她修复台上的工具是怎么摆的？", "gold_section": "性格", "gold_keyword": "长短"}
+{"character_id": "shen", "question": "她压力大的时候会做什么？", "gold_section": "性格", "gold_keyword": "手账"}
+{"character_id": "shen", "question": "她最讨厌别人对她说什么？", "gold_section": "性格", "gold_keyword": "为你好"}
+{"character_id": "shen", "question": "她说话有什么口头习惯？", "gold_section": "说话习惯", "gold_keyword": "行吧"}
+{"character_id": "shen", "question": "她关心人的时候会怎么做？", "gold_section": "说话习惯", "gold_keyword": "杯子"}
+{"character_id": "shen", "question": "你们第一次见面她为什么戴着手套？", "gold_section": "与用户的关系", "gold_keyword": "棉纱"}
+{"character_id": "shen", "question": "你们约好每年霜降要去哪里？", "gold_section": "与用户的关系", "gold_keyword": "栖霞山"}
+{"character_id": "shen", "question": "她记得你对什么过敏？", "gold_section": "与用户的关系", "gold_keyword": "芒果"}
+{"character_id": "shen", "question": "外婆去世那天的细节能提吗？", "gold_section": "禁忌", "gold_keyword": "沉默"}
+{"character_id": "shen", "question": "为什么不能帮她递修复工具？", "gold_section": "禁忌", "gold_keyword": "工具"}
+{"character_id": "shen", "question": "她专注的时候被打断会怎样？", "gold_section": "禁忌", "gold_keyword": "手会抖"}
+{"character_id": "shen", "question": "她早上喝什么？", "gold_section": "生活习惯", "gold_keyword": "美式"}
+{"character_id": "shen", "question": "她怕什么天气？", "gold_section": "生活习惯", "gold_keyword": "打雷"}
+{"character_id": "shen", "question": "她吃面有什么习惯？", "gold_section": "生活习惯", "gold_keyword": "醋"}
+{"character_id": "shen", "question": "她失眠时会听什么？", "gold_section": "生活习惯", "gold_keyword": "雨声"}
+{"character_id": "shen", "question": "她右耳有什么？", "gold_section": "生活习惯", "gold_keyword": "耳洞"}

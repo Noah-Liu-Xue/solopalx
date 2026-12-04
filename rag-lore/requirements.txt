@@ -1,0 +1,6 @@
+# 可选依赖：装了自动启用「真 BGE + Chroma」，不装则走零依赖回退（hash 向量 + JSON 库）
+chromadb>=0.4.24
+sentence-transformers>=2.6.1
+
+# 可选：叠加重排（README 里提到的 bge-reranker-base）
+# FlagEmbedding>=1.2.10

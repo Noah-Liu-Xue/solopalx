@@ -1,0 +1,343 @@
+:root {
+  color-scheme: light;
+  /* 系统安全区：浏览器用 env()；App 内由原生注入 --safe-top/--safe-bottom 覆盖为真实状态栏/导航栏高度 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --color-primary: #ff6b6b;
+  --color-primary-light: #ff9a9e;
+  --color-primary-soft: rgba(255, 154, 158, 0.14);
+  --color-primary-strong: #e8595b;
+  /* 填充式主按钮专用底色：品牌粉 #ff6b6b 配白字对比度仅 2.2:1，不达 WCAG AA(4.5:1)。
+     这里加深到 5.0:1，既保留粉调又符合无障碍标准；文字/图标/标签仍用 --color-primary。 */
+  --color-primary-btn: #c9374a;
+  --color-bg: #f0f0f0;
+  --color-card: #ffffff;
+  --color-glass: rgba(255, 255, 255, 0.7);
+  --color-glass-strong: rgba(255, 255, 255, 0.85);
+  --color-border: rgba(0, 0, 0, 0.06);
+  --color-border-input: #d0d0d0;
+  --color-text: #333;
+  --color-text-secondary: #777;
+  --color-text-muted: #aaa;
+  /* 语义化表面/文字（深色模式安全） */
+  --surface: #ffffff;             /* 卡片/弹窗表面 */
+  --surface-2: #fafafa;           /* 次级表面（输入框、hover） */
+  --surface-3: #f2f2f2;           /* 弱化表面（hover 底、ghost 按钮） */
+  --text-strong: #111111;         /* 强标题 */
+  --text-soft: #525252;           /* 正文 */
+  --text-muted: #8c8c8c;          /* 说明文字 */
+  --text-faint: #a3a3a3;          /* 最弱文字 */
+  --line: #e5e5e5;                /* 细分隔线 */
+  --line-soft: #ececec;           /* 卡片边框 */
+  --color-danger: #e74c3c;
+  --color-danger-soft: rgba(231, 76, 60, 0.1);
+  --color-green: #07c160;           /* 微信绿：输入框描边等绿色强调 */
+  --color-user-bubble: rgba(149, 236, 105, 0.75);
+  --color-ai-bubble: rgba(255, 255, 255, 0.7);
+  --color-chat-bg: #e8e8e8;
+  --color-chat-bar: #e8e8e8;
+  --blur: blur(12px);
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 50%;
+  /* 统一阴影 */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.1);
+  --shadow-pop: 0 10px 40px rgba(0, 0, 0, 0.12);
+  /* 玻璃卡片内描边高光：模拟毛玻璃受光面 */
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --glass-highlight-dark: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* ===== 设计令牌：排版（对齐 Apple HIG Text Styles） =====
+     页面里不要再硬编码字号，统一引用这里的语义化字号。 */
+  --font-large-title: 34px;   /* 页面大标题 */
+  --font-title1: 28px;        /* 一级标题 */
+  --font-title2: 22px;        /* 二级标题 */
+  --font-title3: 20px;        /* 三级标题 / 导航栏标题 */
+  --font-headline: 17px;      /* 列表主文字（半粗） */
+  --font-body: 16px;          /* 正文 */
+  --font-callout: 16px;       /* 按钮 / 强调正文 */
+  --font-subhead: 15px;       /* 次级正文 */
+  --font-footnote: 13px;      /* 说明文字 */
+  --font-caption: 12px;       /* 辅助说明 */
+  --font-tag: 11px;           /* 标签 / 角标 */
+  --weight-bold: 700;
+  --weight-semibold: 600;
+  --weight-medium: 500;
+  --weight-regular: 400;
+
+  /* ===== 设计令牌：间距（8pt 栅格） ===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* ===== 设计令牌：触控目标（HIG 最小 44×44pt） =====
+     --tap-min 用于所有可点元素；视觉尺寸可以更小，用 ::after 扩命中区。 */
+  --tap-min: 44px;
+  --tap-min-sm: 36px;
+
+  /* ===== 设计令牌：动效（iOS 物理曲线 + 三档时长） =====
+     --ease-ios 对应 iOS 默认转场；--ease-spring 用于弹入/强调。 */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur-micro: 0.12s;
+  --dur-fast: 0.2s;
+  --dur-base: 0.3s;
+  --dur-slow: 0.5s;
+}
+
+/* 深色模式：由 <html data-theme="dark"> 驱动。
+   模式（跟随系统/浅色/深色）由 useTheme 解析，index.html 的 <head> 内联脚本在首屏前先设一次，
+   故这里不再用媒体查询，避免「手动指定浅色却被系统深色覆盖」。 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #17171b;
+  --color-card: #1e1e24;
+  --color-border-input: #3a3a42;
+  --color-glass: rgba(30, 30, 36, 0.72);
+  --color-glass-strong: rgba(30, 30, 36, 0.9);
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-text: #e8e8ea;
+  --color-text-secondary: #b4b4ba;
+  --color-text-muted: #888;
+  /* 语义化表面/文字（深色） */
+  --surface: #1e1e24;
+  --surface-2: #26262e;
+  --surface-3: #2e2e37;
+  --text-strong: #f2f2f4;
+  --text-soft: #c9c9cf;
+  --text-muted: #9a9aa2;
+  --text-faint: #7a7a82;
+  --line: #3a3a42;
+  --line-soft: #33333b;
+  --color-green: #07c160;
+  --color-user-bubble: rgba(38, 166, 91, 0.5);
+  --color-ai-bubble: rgba(255, 255, 255, 0.1);
+  --color-chat-bg: #121216;
+  --color-chat-bar: rgba(18, 18, 22, 0.94);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 10px 40px rgba(0, 0, 0, 0.55);
+  --glass-highlight: var(--glass-highlight-dark);
+}
+
+/* 深色下图片消息强制可见（修复深色下图片被隐藏/变黑） */
+:root[data-theme="dark"] img.msg-image,
+:root[data-theme="dark"] .pending-image img,
+:root[data-theme="dark"] .bubble img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* Android WebView 点击任意元素都会蒙一层蓝色高亮色块，全局关闭（触摸反馈交给各元素自己的 :active 态）。
+   html/body 再显式声明一次：部分 WebView 版本只在根元素上认这条属性。 */
+html, body { -webkit-tap-highlight-color: transparent; }
+
+/* 点击后不显示系统焦点轮廓（键盘导航的 :focus-visible 仍然保留，不影响可访问性） */
+*:focus:not(:focus-visible) { outline: none; }
+
+/* 文本选中色改为主题粉：避免长按/双击时浏览器绘制蓝色选中块 */
+::selection { background: rgba(255, 107, 107, 0.22); color: inherit; }
+
+/* ===== 移动端滚动根基 =====
+   手机浏览器 100vh 是「大视口」（地址栏收起后），实际可视高度更小。
+   绝不能 body overflow:hidden 锁死滚动——超出部分会被裁掉且划不到底。
+   body 用 min-height + 可滚动，各固定布局页面（聊天/首页）自行 100dvh 内滚。 */
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background-color: var(--color-bg);
+  /* 顶部氛围渐变也铺到 body：沉浸式全屏下状态栏区域（视口顶部）能看到暖光，
+     消除状态栏与页面内容的色差割裂。 */
+  
+  
+  
+  color: var(--color-text);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* 微信式安全区方案：body 不做全局留白，由每个页面自己的头部/容器
+     用 var(--safe-top) 避让状态栏，页面背景自然延伸到状态栏后面（无缝衔接）。
+     全局留白会导致双重补偿/空隙过大等不一致问题，已废弃。 */
+}
+
+/* 触控优化：消除移动端点击 300ms 延迟与双击缩放误触 */
+a, button, input, textarea, select, label[for] { touch-action: manipulation; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 4px; }
+
+a { text-decoration: none; color: inherit; }
+button { border: none; cursor: pointer; font-family: inherit; }
+input, textarea { font-family: inherit; outline: none; }
+
+/* ===== 全站统一 UI（以「我们的故事」设计语言为标准） ===== */
+/* 标准返回按钮：视觉 36px 圆形，命中区扩到 44px（HIG 触控标准） */
+.ui-back-btn {
+  position: relative;
+  width: var(--tap-min-sm); height: var(--tap-min-sm); border-radius: 50%;
+  background: var(--color-card); font-size: var(--font-title3); color: var(--color-text);
+  border: 1px solid var(--color-border); cursor: pointer; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background var(--dur-fast) var(--ease-ios), transform var(--dur-fast) var(--ease-ios);
+}
+/* 透明外扩层：不改变视觉尺寸，只把可点区域撑到 44×44 */
+.ui-back-btn::after {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: var(--tap-min); height: var(--tap-min);
+  transform: translate(-50%, -50%);
+}
+.ui-back-btn:hover { background: var(--surface-3); }
+.ui-back-btn:active { transform: scale(0.94); }
+
+/* 标准卡片 */
+.ui-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur-base) var(--ease-ios), transform var(--dur-base) var(--ease-ios);
+}
+/* hover 效果只在支持悬停的设备生效：移动端点击后 :hover 会「粘住」不消失 */
+@media (hover: hover) {
+  .ui-card:hover { box-shadow: var(--shadow-card-hover); }
+}
+
+/* 高级简约：玻璃卡片（毛玻璃 + 受光内描边 + 柔和阴影） */
+.ui-glass-card {
+  background: var(--color-glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), var(--shadow-card);
+}
+
+/* 标准粉色胶囊标签 */
+.ui-tag {
+  font-size: var(--font-tag); padding: 2px var(--space-3); border-radius: 20px;
+  background: var(--color-primary-soft); color: var(--color-primary);
+}
+
+/* 标准空状态 */
+.ui-empty { text-align: center; padding: 80px var(--space-5); color: var(--color-text-muted); }
+.ui-empty-title { font-size: var(--font-headline); color: var(--color-text); font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
+.ui-empty-sub { font-size: var(--font-footnote); margin-bottom: var(--space-5); }
+
+/* ===== 骨架屏（微信式加载占位）=====
+   用与最终布局一致的灰色占位块替代「加载中…」文字，数据到位后平滑替换，
+   消除「文字突然变成列表」的跳动感。 */
+@keyframes skel-shimmer { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.skel-list { display: flex; flex-direction: column; gap: 14px; }
+.skel-card {
+  display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  animation: skel-shimmer 1.6s ease-in-out infinite;
+}
+.skel-circle { width: 56px; height: 56px; border-radius: 50%; background: var(--surface-3); flex-shrink: 0; }
+.skel-lines { flex: 1; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.skel-bar { height: 12px; border-radius: 6px; background: var(--surface-3); }
+.skel-bar.skel-sm { height: 10px; }
+/* 网格型骨架（故事页卡片） */
+.skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.skel-card-grid { padding: 22px 16px; background: var(--color-card); border: 1px solid var(--color-border); border-radius: 20px; animation: skel-shimmer 1.6s ease-in-out infinite; }
+.skel-center { margin-left: auto; margin-right: auto; }
+
+/* 标准主按钮（渐变 + 轻阴影，高级质感） */
+.ui-btn {
+  min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-5); border-radius: 24px;
+  font-size: var(--font-callout); font-weight: var(--weight-medium);
+  background: var(--color-primary-btn); color: #fff; cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease-ios), transform var(--dur-fast) var(--ease-ios),
+              box-shadow var(--dur-fast) var(--ease-ios);
+  box-shadow: 0 6px 16px rgba(201, 55, 74, 0.28);
+}
+.ui-btn:hover { filter: brightness(1.06); box-shadow: 0 8px 20px rgba(201, 55, 74, 0.36); }
+.ui-btn:active { transform: scale(0.97); }
+.ui-btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+/* 标准次要按钮 */
+.ui-btn-ghost {
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-5); border-radius: 20px;
+  font-size: var(--font-callout); background: var(--surface-3); color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ios), transform var(--dur-fast) var(--ease-ios);
+}
+.ui-btn-ghost:hover { background: var(--color-border); }
+.ui-btn-ghost:active { transform: scale(0.97); }
+
+/* 标准危险按钮 */
+.ui-btn-danger {
+  background: var(--color-danger-soft); color: var(--color-danger); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-ios), transform var(--dur-fast) var(--ease-ios);
+}
+.ui-btn-danger:hover { background: rgba(231, 76, 60, 0.16); }
+.ui-btn-danger:active { transform: scale(0.97); }
+
+/* 标准输入框 */
+.ui-input {
+  width: 100%; min-height: var(--tap-min);
+  padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-md); font-size: var(--font-subhead);
+  background: var(--color-card); color: var(--color-text);
+  box-sizing: border-box;
+  transition: border-color var(--dur-base) var(--ease-ios), box-shadow var(--dur-base) var(--ease-ios);
+}
+.ui-input:focus {
+  border-color: var(--color-primary-light); background: var(--color-card);
+  box-shadow: 0 0 0 4px rgba(255, 154, 158, 0.15);
+}
+
+/* ===== 通用按压反馈 =====
+   所有可点元素（列表项、卡片、图标按钮）加 .ui-pressable 即可获得统一的 iOS 式按压回弹，
+   不必各页再手写 :active。 */
+.ui-pressable {
+  transition: transform var(--dur-fast) var(--ease-ios),
+              opacity var(--dur-fast) var(--ease-ios),
+              background-color var(--dur-fast) var(--ease-ios);
+}
+.ui-pressable:active { transform: scale(0.97); opacity: 0.9; }
+
+/* 无障碍：用户在系统中开启「减弱动态效果」时，去掉位移/缩放类动效 */
+@media (prefers-reduced-motion: reduce) {
+  .ui-pressable,
+  .ui-btn,
+  .ui-btn-ghost,
+  .ui-btn-danger,
+  .ui-back-btn,
+  .ui-card {
+    transition-duration: 0.01ms;
+  }
+  .ui-pressable:active,
+  .ui-btn:active,
+  .ui-btn-ghost:active,
+  .ui-btn-danger:active,
+  .ui-back-btn:active { transform: none; }
+}
+
+/* 主题切换平滑过渡（微信式）：主要表面元素背景色渐变，避免深/浅色切换瞬间闪变。
+   只过渡 background-color（文字对比度切换应即时，过渡反而发糊）。 */
+body,
+.characters-page,
+.groups-page,
+.stories-page,
+.settings-page,
+.chat-layout,
+.chat-main,
+.tab-bar {
+  transition: background-color var(--dur-base) var(--ease-ios);
+}

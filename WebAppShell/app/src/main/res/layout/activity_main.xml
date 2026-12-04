@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 聊天背景层（原生承载）：键盘弹出/布局收缩时由原生直接绘制，不参与 WebView 重排，
+         背景图纹丝不动（微信式）。网页侧通过 AndroidUI.setChatBackground / clearChatBackground 控制。 -->
+    <ImageView
+        android:id="@+id/chatBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:contentDescription="@null" />
+
+    <WebView
+        android:id="@+id/webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent" />
+
+</FrameLayout>

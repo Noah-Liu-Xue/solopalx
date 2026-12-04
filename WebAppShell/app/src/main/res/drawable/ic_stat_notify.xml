@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  通知栏小图标：必须是「白色 + 透明」的单色剪影（系统会用主题色给它上色）。
+  2026-10-09 修：原先三条通知都拿 R.mipmap.ic_launcher（全彩启动图，换品牌后更是 1280px 彩色图）
+  当小图标 —— 系统渲染成空白方块，部分国产 ROM 直接丢弃不显示，表现为
+  「服务端给了、show() 也返回成功，但通知栏什么都没有」。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,3.4c-5.2,0 -9.4,3.3 -9.4,7.4c0,2.1 1.1,4 2.9,5.4v4.4l3.9-2.1c0.8,0.2 1.7,0.3 2.6,0.3c5.2,0 9.4-3.3 9.4-7.4S17.2,3.4 12,3.4z" />
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider 可共享路径：仅开放缓存目录下的 camera 子目录（拍照临时文件），
+     不暴露任何其他私有文件，保证最小授权面。 -->
+<paths>
+    <cache-path name="camera" path="camera/" />
+</paths>

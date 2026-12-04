@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 浅色（默认）：与网页浅色背景保持一致，避免状态栏与内容出现色差 -->
+    <color name="app_background">#F0F0F0</color>
+</resources>

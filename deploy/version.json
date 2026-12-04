@@ -1,0 +1,7 @@
+{
+  "version": 1791534495,
+  "zipUrl": "http://YOUR_SERVER_IP/updates/app.zip",
+  "sha256": "f3d197126ea6cd2535569e9d6469596e8292004c7c6d294d29b6d03fbd0823d4",
+  "force": false,
+  "minAppVersion": 1
+}

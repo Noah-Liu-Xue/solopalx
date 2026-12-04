@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>用户协议与隐私政策 — 优化预览（Tailwind CSS）</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: { DEFAULT: '#ff6b6b', strong: '#e8595b' },
+          ink: { DEFAULT: '#171717', soft: '#525252', mute: '#8c8c8c', faint: '#a3a3a3' },
+          line: { DEFAULT: '#e5e5e5', soft: '#ececec' },
+        },
+        boxShadow: {
+          dialog: '0 2px 8px rgba(0,0,0,.06), 0 12px 48px rgba(0,0,0,.18)',
+          primary: '0 4px 14px rgba(255,107,107,.28)',
+        },
+        borderRadius: { xl2: '16px' },
+      },
+    },
+  };
+</script>
+<style>
+  /* 底部渐隐层（Tailwind 无原生 mask 渐隐，用 overlay 实现） */
+  .fade-bottom { background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 85%); transition: opacity .2s; }
+  .fade-bottom.hidden { opacity: 0; }
+  .dialog-pop { animation: pop .25s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: #e5e5e5 transparent; }
+  .scroll-thin::-webkit-scrollbar { width: 4px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #e5e5e5; border-radius: 4px; }
+</style>
+</head>
+<body class="min-h-screen bg-neutral-200 flex items-center justify-center p-5">
+
+  <!-- ===== 用户协议弹窗 ===== -->
+  <div id="dialog" class="w-full max-w-[440px] bg-white rounded-xl2 shadow-dialog p-7 pb-[22px] dialog-pop" role="dialog" aria-modal="true">
+    <h2 class="text-[18px] font-bold text-ink text-center tracking-tight mb-2.5">用户协议与隐私政策</h2>
+    <p class="text-[13px] text-ink-mute leading-[1.6] mb-3.5">欢迎使用本应用。在继续使用前，请仔细阅读并同意以下条款：</p>
+
+    <!-- 条款滚动区：底部渐隐，滚到底自动消失 -->
+    <div class="relative">
+      <div id="scrollBody" class="max-h-[46vh] overflow-y-auto pr-1.5 scroll-thin">
+        <section class="mb-4">
+          <h3 class="text-[13px] font-bold text-ink mb-1.5">一、数据收集</h3>
+          <p class="text-[13px] text-ink-soft leading-[1.6] m-0">为提供服务，我们会收集你在使用过程中主动提供的信息（如昵称、聊天内容、故事内容、API Key）。API Key 将加密存储，平台不读取明文。</p>
+        </section>
+        <section class="mb-4">
+          <h3 class="text-[13px] font-bold text-ink mb-1.5">二、数据使用</h3>
+          <p class="text-[13px] text-ink-soft leading-[1.6] m-0">你的数据仅用于提供 AI 聊天与故事生成服务。平台不会向第三方出售或共享你的个人信息。</p>
+        </section>
+        <section class="mb-4">
+          <h3 class="text-[13px] font-bold text-ink mb-1.5">三、内容合规</h3>
+          <p class="text-[13px] text-ink-soft leading-[1.6] m-0">平台会对聊天内容进行合规审核，拦截违法违规信息。AI 生成的内容已按法规要求进行标识。</p>
+        </section>
+        <section class="mb-1">
+          <h3 class="text-[13px] font-bold text-ink mb-1.5">四、数据存储</h3>
+          <p class="text-[13px] text-ink-soft leading-[1.6] m-0">你的数据存储于境内服务器。你可随时在「设置」中导出或删除自己的全部数据。</p>
+        </section>
+      </div>
+      <div id="fade" class="fade-bottom absolute inset-x-0 bottom-0 h-11 pointer-events-none"></div>
+    </div>
+
+    <!-- 阅读确认 + 记住选择 -->
+    <label class="flex items-center gap-2 mt-3 cursor-pointer select-none text-[13px] text-neutral-700">
+      <input id="chkAgree" type="checkbox" class="w-4 h-4 accent-[#ff6b6b] cursor-pointer shrink-0" />
+      <span>我已阅读并同意以上条款</span>
+    </label>
+    <label class="flex items-center gap-2 mt-2 cursor-pointer select-none text-xs text-ink-faint">
+      <input id="chkRemember" type="checkbox" checked class="w-4 h-4 accent-[#ff6b6b] cursor-pointer shrink-0" />
+      <span>记住我的选择，下次不再提示</span>
+    </label>
+
+    <!-- 按钮：主按钮柔和主色 + 细边框弱化按钮 -->
+    <div class="flex gap-2.5 mt-[18px]">
+      <button id="btnAgree" disabled
+        class="flex-[1.6] py-3 rounded-[10px] bg-primary text-white text-sm font-semibold shadow-primary transition
+               hover:bg-primary-strong disabled:opacity-40 disabled:shadow-none disabled:cursor-not-allowed">
+        同意并继续
+      </button>
+      <button id="btnDisagree"
+        class="flex-1 py-3 rounded-[10px] bg-white border border-line text-ink-mute text-[13px] transition
+               hover:text-ink-soft hover:border-neutral-300 hover:bg-neutral-50">
+        不同意
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== 不同意：降级确认弹窗 ===== -->
+  <div id="decline" class="hidden fixed inset-0 z-[2100] bg-black/45 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="w-full max-w-[440px] bg-white rounded-xl2 shadow-dialog p-7 pb-[22px] dialog-pop" role="dialog" aria-modal="true">
+      <h2 class="text-[18px] font-bold text-ink text-center tracking-tight mb-2.5">需要你的同意</h2>
+      <p class="text-[13px] text-ink-mute leading-[1.6] mb-3.5">未同意《用户协议与隐私政策》将无法使用本应用。你可以返回继续阅读，或退出登录。</p>
+      <div class="flex gap-2.5 mt-4">
+        <button id="btnBack" class="flex-[1.6] py-3 rounded-[10px] bg-primary text-white text-sm font-semibold shadow-primary transition hover:bg-primary-strong">返回阅读</button>
+        <button id="btnExit" class="flex-1 py-3 rounded-[10px] bg-white border border-line text-ink-mute text-[13px] transition hover:text-ink-soft hover:border-neutral-300 hover:bg-neutral-50">退出登录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 重置演示 -->
+  <button onclick="location.reload()" class="fixed top-4 right-4 px-3 py-1.5 text-xs text-ink-mute bg-white/80 rounded-lg border border-line hover:bg-white">重置演示</button>
+
+<script>
+  const chkAgree = document.getElementById('chkAgree');
+  const btnAgree = document.getElementById('btnAgree');
+  const btnDisagree = document.getElementById('btnDisagree');
+  const chkRemember = document.getElementById('chkRemember');
+  const scrollBody = document.getElementById('scrollBody');
+  const fade = document.getElementById('fade');
+  const decline = document.getElementById('decline');
+  const toast = (msg) => {
+    const t = document.createElement('div');
+    t.textContent = msg;
+    t.className = 'fixed top-7 left-1/2 -translate-x-1/2 bg-neutral-900 text-white text-[13px] px-6 py-2.5 rounded-[10px] shadow-lg z-[3000]';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2200);
+  };
+
+  // 1) 未勾选「我已阅读并同意」时禁用主按钮
+  chkAgree.addEventListener('change', () => { btnAgree.disabled = !chkAgree.checked; });
+
+  // 2) 滚动区底部渐隐：滚到底自动隐藏渐隐层
+  function updateFade() {
+    fade.classList.toggle('hidden', scrollBody.scrollTop + scrollBody.clientHeight >= scrollBody.scrollHeight - 4);
+  }
+  scrollBody.addEventListener('scroll', updateFade);
+  updateFade();
+
+  // 3) 同意：按「记住我的选择」决定永久（localStorage）或仅本次会话（sessionStorage）
+  btnAgree.addEventListener('click', () => {
+    if (chkRemember.checked) localStorage.setItem('agreement_accepted', '1');
+    else sessionStorage.setItem('agreement_accepted_session', '1');
+    toast(chkRemember.checked ? '已同意并记住选择，下次不再提示' : '已同意（仅本次会话有效）');
+    document.getElementById('dialog').style.display = 'none';
+  });
+
+  // 4) 不同意：降级确认（返回阅读 / 退出登录）
+  btnDisagree.addEventListener('click', () => decline.classList.remove('hidden'));
+  document.getElementById('btnBack').addEventListener('click', () => decline.classList.add('hidden'));
+  document.getElementById('btnExit').addEventListener('click', () => {
+    decline.classList.add('hidden');
+    document.getElementById('dialog').style.display = 'none';
+    toast('已退出登录');
+  });
+</script>
+</body>
+</html>

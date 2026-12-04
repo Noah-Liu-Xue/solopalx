@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 深色窗口背景：顶部暖红渐变到深色，与网页深色顶部氛围暖光一致。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="#532D2D"
+        android:endColor="#17171B" />
+</shape>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DayNight：让 values-night/ 资源随系统深浅色自动生效
+         （普通 Theme.AppCompat 不会读 values-night，导致系统深色时状态栏仍是白色） -->
+    <style name="Theme.WebAppShell" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <!-- 窗口背景跟随系统深浅（values-night 覆盖为深色），
+             修复系统深色时 App 仍显示白底/白边导致的不一致 -->
+        <item name="android:windowBackground">@drawable/window_bg</item>
+        <!-- edge-to-edge 沉浸式：系统栏透明，由前端 env(safe-area-inset-*) 避让，
+             导航栏不遮挡底部内容 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

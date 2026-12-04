@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# 生成的产物（可随时重建）
+data/store.json
+data/chroma_db/
+data/chunks.jsonl
+eval/result*.json
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store

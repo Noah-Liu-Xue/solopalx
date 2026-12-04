@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  本地服务器方案说明：
+  WebView 加载 http://127.0.0.1:<port>/，属于明文 HTTP 流量。
+  Android 的 <domain-config> 中 <domain> 不接受 IP 字面量（只认主机名），
+  因此这里用 base-config 放行明文。实际访问范围仅本机回环 + HTTPS 远程更新，无外泄风险。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

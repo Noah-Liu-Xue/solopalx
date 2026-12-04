@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>念安 - App 下载</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    background: linear-gradient(160deg, #fdf2f0 0%, #fbe4e0 55%, #f8d8d4 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #4a3234; padding: 24px;
+  }
+  .card {
+    width: 100%; max-width: 380px; text-align: center;
+    background: rgba(255,255,255,0.82); backdrop-filter: blur(10px);
+    border-radius: 28px; padding: 40px 28px 32px;
+    box-shadow: 0 20px 50px rgba(214, 106, 106, 0.18);
+    border: 1px solid rgba(255,255,255,0.7);
+  }
+  .icon {
+    width: 104px; height: 104px; border-radius: 24px;
+    box-shadow: 0 10px 26px rgba(233, 116, 116, 0.28);
+    display: block; margin: 0 auto 18px;
+  }
+  .halo {
+    width: 128px; height: 128px; margin: 0 auto 16px; border-radius: 32px;
+    background: conic-gradient(from 0deg, #ff9a9e, #ff6b6b, #ffd3d3, #ff9a9e);
+    animation: spin 7s linear infinite; display: flex; align-items: center; justify-content: center;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  h1 { font-size: 30px; letter-spacing: 6px; margin-bottom: 8px; color: #d95f6a; }
+  .sub { font-size: 14px; color: #a97e83; margin-bottom: 26px; }
+  .btn {
+    display: block; width: 100%; padding: 15px 0; border: none; border-radius: 26px;
+    background: linear-gradient(135deg, #f77c88, #e9556a); color: #fff;
+    font-size: 17px; font-weight: 600; letter-spacing: 2px; cursor: pointer;
+    text-decoration: none; box-shadow: 0 10px 24px rgba(233, 85, 106, 0.35);
+    transition: transform .15s ease, opacity .2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.disabled { background: #e8d5d3; color: #b79a98; box-shadow: none; pointer-events: none; }
+  .status { font-size: 12px; color: #b79a98; margin-top: 14px; min-height: 18px; }
+  .ver { font-size: 12px; color: #d95f6a; margin-bottom: 14px; letter-spacing: 1px; }
+  .tips { margin-top: 22px; padding-top: 20px; border-top: 1px dashed #f0d5d2; text-align: left; }
+  .tips p { font-size: 12px; color: #a97e83; line-height: 1.9; }
+  .tips b { color: #d95f6a; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="halo"><img class="icon" src="/apk/icon-512.png" alt="念安"></div>
+    <h1>念安</h1>
+    <div class="sub">AI 陪伴 · 随时随地说晚安</div>
+    <div class="ver">安装包版本：v13 · 2026-10-03</div>
+    <a id="dl" class="btn disabled" href="/apk/app.apk?v=13">检查安装包…</a>
+    <div class="status" id="status">正在检查最新版本…</div>
+    <div class="tips">
+      <p><b>· 重装</b>：若手机上装有旧版，请先卸载再安装本包，避免旧缓存残留。</p>
+      <p><b>· 安装</b>：下载后打开，若提示「未知来源」，允许一次即可安装。</p>
+      <p><b>· 核对</b>：安装后打开 App，顶部黄条应显示「v13」；若仍黑屏，请把黄条上的文字拍照发给我。</p>
+      <p><b>· 自动更新</b>：v9 起支持内部热更新，以后内容更新会自动下载生效，无需再重装。</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('dl');
+      var st = document.getElementById('status');
+      fetch('/apk/app.apk?v=13', { method: 'HEAD' })
+        .then(function (r) {
+          if (r.ok) {
+            btn.classList.remove('disabled');
+            btn.textContent = '下载 App（Android）';
+            st.textContent = '安装包就绪，点击下载';
+          } else { throw 0; }
+        })
+        .catch(function () {
+          btn.classList.add('disabled');
+          btn.textContent = '安装包准备中';
+          st.textContent = '安装包尚未上传，请稍后再来';
+        });
+    })();
+  </script>
+</body>
+</html>

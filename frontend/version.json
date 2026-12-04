@@ -1,0 +1,7 @@
+{
+  "version": 12,
+  "zipUrl": "http://YOUR_SERVER_IP/updates/webapp-v12.zip",
+  "sha256": "81c3e5692bfebe31b5fbdad1dd06d356a05e4089562d26a935251eeb1002effd",
+  "force": false,
+  "minAppVersion": 9
+}

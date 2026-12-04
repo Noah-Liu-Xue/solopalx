@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # 零依赖测试：回退实现（hash 向量 + JSON 库 + 关键词重排）不需要装模型，
+      # 所以 CI 秒级完成，也不会因为下载 BGE 卡住——这是双实现设计顺带的好处。
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
